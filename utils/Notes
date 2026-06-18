@@ -1,0 +1,55 @@
+
+/*using string as an locator*/
+/*class LoginPage{
+    constructor(page){
+        this.page = page;
+        this.usermameInput = "#user-name";
+        this.passwordInput = "#password";
+        this.loginButton = "#login-button";
+    }
+    async login(usermame, password){
+        await this.page.fill(this.usermameInput, usermame);
+        await this.page.fill(this.passwordInput, password);
+        await this.page.click(this.loginButton)
+    }
+}
+module.exports = {LoginPage};*/
+
+/*-------------------------------------------------*/
+
+
+    /*const back_pack = await page.locator('.inventory_item').filter({hasText:'Sauce Labs Backpack'}).locator('.inventory_item_price').textContent();
+    const bolt_Shirt = await page.locator('.inventory_item').filter({hasText:'Sauce Labs Bolt T-Shirt'}).locator('.inventory_item_price').textContent();
+    const prices = {
+        back_pack: parseFloat(back_pack.replace('$', '')),
+        bolt_Shirt: parseFloat(bolt_Shirt.replace('$', '')),
+    };
+    await expect(page.locator('.cart_item').filter({hasText:'Sauce Labs Backpack'}).locator('.inventory_item_price')).toHaveText('$' + prices.back_pack);
+    await expect(page.locator('.cart_item').filter({hasText:'Sauce Labs Bolt T-Shirt'}).locator('.inventory_item_price')).toHaveText('$' + prices.bolt_Shirt);
+    await expect(page.locator('.cart_item').filter({hasText:'Sauce Labs Backpack'}).locator('.inventory_item_price')).toHaveText('$' + prices.back_pack);
+    await expect(page.locator('.cart_item').filter({hasText:'Sauce Labs Bolt T-Shirt'}).locator('.inventory_item_price')).toHaveText('$' + prices.bolt_Shirt);
+    const sum = prices.back_pack + prices.bolt_Shirt;
+    console.log("Total cost:", sum);
+    const total_cost = await page.locator('.summary_subtotal_label').textContent();
+    const displayed_Total = parseFloat(total_cost.replace('Item total: $', ''));
+    await expect(sum.toFixed(2)).toBe(displayed_Total.toFixed(2));*/
+
+    
+  
+import { test, expect } from "@playwright/test";
+
+test('extraction', async ({ page }) => {
+
+    await page.goto("https://www.saucedemo.com/");
+    const loginDetails = await page.locator('#login_credentials').textContent()
+    console.log(loginDetails)
+    //const loginDetails = await page.getByText('Accepted usernames are:').textContent();
+    //const passwordDetails = await page.getByText('Password for all users:').textContent();
+    const passwordDetails = await page.locator('.login_password').textContent()
+    console.log(passwordDetails)
+    //console.log(loginDetails + " : " + passwordDetails);
+
+});
+
+
+
